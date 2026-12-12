@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuizNest - a multiple-choice quiz website made with HTML and CSS.">
+  <title>Web Basics | QuizNest</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header: logo and navigation bar (same on every page) ===== -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="QuizNest logo">QuizNest</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="quiz-web.html" class="active">Web Basics</a></li>
+          <li><a href="quiz-computer.html">Computer</a></li>
+          <li><a href="quiz-science.html">Science</a></li>
+          <li><a href="quiz-places.html">Guess the Place</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <div class="container">
+        <h1>Web Basics Quiz</h1>
+        <p class="muted">10 questions, 1 mark each. Choose one answer for every question, then press Submit answers.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- the score appears here after Submit (filled in by js/quiz.js) -->
+        <div id="result"></div>
+
+        <!-- ===== The quiz: one form, one fieldset per question ===== -->
+        <form class="sheet" onsubmit="return checkAnswers()">
+
+          <!-- Question 1 -->
+          <fieldset>
+            <legend>1. What does HTML stand for?</legend>
+            <label><input type="radio" name="q1" value="correct"> A. HyperText Markup Language</label>
+            <label><input type="radio" name="q1" value="wrong"> B. HighText Machine Language</label>
+            <label><input type="radio" name="q1" value="wrong"> C. Hyperlink and Text Markup Language</label>
+            <label><input type="radio" name="q1" value="wrong"> D. Home Tool Markup Language</label>
+            <p class="explain">HTML is the markup language used to structure web pages.</p>
+          </fieldset>
+
+          <!-- Question 2 -->
+          <fieldset>
+            <legend>2. Which tag creates the largest heading?</legend>
+            <label><input type="radio" name="q2" value="wrong"> A. &lt;h6&gt;</label>
+            <label><input type="radio" name="q2" value="wrong"> B. &lt;head&gt;</label>
+            <label><input type="radio" name="q2" value="correct"> C. &lt;h1&gt;</label>
+            <label><input type="radio" name="q2" value="wrong"> D. &lt;heading&gt;</label>
+            <p class="explain">Headings go from &lt;h1&gt; (largest) down to &lt;h6&gt; (smallest).</p>
+          </fieldset>
+
+          <!-- Question 3 -->
+          <fieldset>
+            <legend>3. Which tag is used to create a hyperlink?</legend>
+            <label><input type="radio" name="q3" value="wrong"> A. &lt;link&gt;</label>
+            <label><input type="radio" name="q3" value="correct"> B. &lt;a&gt;</label>
+            <label><input type="radio" name="q3" value="wrong"> C. &lt;href&gt;</label>
+            <label><input type="radio" name="q3" value="wrong"> D. &lt;nav&gt;</label>
+            <p class="explain">The anchor tag &lt;a&gt; with an href attribute creates a link.</p>
+          </fieldset>
+
+          <!-- Question 4 -->
+          <fieldset>
+            <legend>4. What does CSS stand for?</legend>
+            <label><input type="radio" name="q4" value="wrong"> A. Creative Style System</label>
+            <label><input type="radio" name="q4" value="wrong"> B. Computer Style Sheets</label>
+            <label><input type="radio" name="q4" value="correct"> C. Cascading Style Sheets</label>
+            <label><input type="radio" name="q4" value="wrong"> D. Colourful Style Sheets</label>
+            <p class="explain">CSS (Cascading Style Sheets) controls how HTML looks.</p>
+          </fieldset>
+
+          <!-- Question 5 -->
+          <fieldset>
+            <legend>5. Which CSS property changes the colour of text?</legend>
+            <label><input type="radio" name="q5" value="wrong"> A. font-color</label>
+            <label><input type="radio" name="q5" value="wrong"> B. text-color</label>
+            <label><input type="radio" name="q5" value="wrong"> C. fgcolor</label>
+            <label><input type="radio" name="q5" value="correct"> D. color</label>
+            <p class="explain">The color property sets the text colour, e.g. color: blue;</p>
+          </fieldset>
+
+          <!-- Question 6 -->
+          <fieldset>
+            <legend>6. Which attribute gives alternative text for an image?</legend>
+            <label><input type="radio" name="q6" value="correct"> A. alt</label>
+            <label><input type="radio" name="q6" value="wrong"> B. title</label>
+            <label><input type="radio" name="q6" value="wrong"> C. src</label>
+            <label><input type="radio" name="q6" value="wrong"> D. text</label>
+            <p class="explain">alt text is read by screen readers and shown if the image fails to load.</p>
+          </fieldset>
+
+          <!-- Question 7 -->
+          <fieldset>
+            <legend>7. In the CSS box model, which layer lies just outside the border?</legend>
+            <label><input type="radio" name="q7" value="wrong"> A. Padding</label>
+            <label><input type="radio" name="q7" value="wrong"> B. Content</label>
+            <label><input type="radio" name="q7" value="correct"> C. Margin</label>
+            <label><input type="radio" name="q7" value="wrong"> D. Width</label>
+            <p class="explain">From inside out the order is content, padding, border, margin.</p>
+          </fieldset>
+
+          <!-- Question 8 -->
+          <fieldset>
+            <legend>8. Which HTML element creates a numbered (ordered) list?</legend>
+            <label><input type="radio" name="q8" value="wrong"> A. &lt;ul&gt;</label>
+            <label><input type="radio" name="q8" value="correct"> B. &lt;ol&gt;</label>
+            <label><input type="radio" name="q8" value="wrong"> C. &lt;li&gt;</label>
+            <label><input type="radio" name="q8" value="wrong"> D. &lt;dl&gt;</label>
+            <p class="explain">&lt;ol&gt; is an ordered list; &lt;ul&gt; is a bulleted list.</p>
+          </fieldset>
+
+          <!-- Question 9 -->
+          <fieldset>
+            <legend>9. Which CSS declaration turns a container into a flexbox?</legend>
+            <label><input type="radio" name="q9" value="wrong"> A. position: flex;</label>
+            <label><input type="radio" name="q9" value="wrong"> B. float: flex;</label>
+            <label><input type="radio" name="q9" value="correct"> C. display: flex;</label>
+            <label><input type="radio" name="q9" value="wrong"> D. layout: flex;</label>
+            <p class="explain">display: flex; lines up the child elements in a row or column.</p>
+          </fieldset>
+
+          <!-- Question 10 -->
+          <fieldset>
+            <legend>10. Which input type lets the user pick only one option from a group?</legend>
+            <label><input type="radio" name="q10" value="wrong"> A. checkbox</label>
+            <label><input type="radio" name="q10" value="correct"> B. radio</label>
+            <label><input type="radio" name="q10" value="wrong"> C. toggle</label>
+            <label><input type="radio" name="q10" value="wrong"> D. choice</label>
+            <p class="explain">Radio buttons that share a name allow only one choice – like this quiz!</p>
+          </fieldset>
+
+          <div class="quiz-buttons">
+            <input type="submit" class="btn btn-blue" value="Submit answers">
+            <input type="reset" class="btn btn-white" value="Clear all">
+          </div>
+        </form>
+
+        <p><a href="quiz-web.html">Try again</a> &nbsp;|&nbsp; <a href="categories.html">Choose another subject</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <h3>QuizNest</h3>
+        <p>A quiz website made for the Essentials of Information Technology AAT-2,<br>B.M.S. College of Engineering, Bengaluru.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Learn more</h3>
+        <ul>
+          <li><a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML tutorial</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS guide</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/quiz.js"></script>
+
+</body>
+</html>

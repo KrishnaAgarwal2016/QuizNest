@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuizNest - a multiple-choice quiz website made with HTML and CSS.">
+  <title>Science | QuizNest</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header: logo and navigation bar (same on every page) ===== -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="QuizNest logo">QuizNest</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="quiz-web.html">Web Basics</a></li>
+          <li><a href="quiz-computer.html">Computer</a></li>
+          <li><a href="quiz-science.html" class="active">Science</a></li>
+          <li><a href="quiz-places.html">Guess the Place</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <div class="container">
+        <h1>Science Quiz</h1>
+        <p class="muted">10 questions, 1 mark each. Choose one answer for every question, then press Submit answers.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- the score appears here after Submit (filled in by js/quiz.js) -->
+        <div id="result"></div>
+
+        <!-- ===== The quiz: one form, one fieldset per question ===== -->
+        <form class="sheet" onsubmit="return checkAnswers()">
+
+          <!-- Question 1 -->
+          <fieldset>
+            <legend>1. Which planet is known as the Red Planet?</legend>
+            <label><input type="radio" name="q1" value="wrong"> A. Jupiter</label>
+            <label><input type="radio" name="q1" value="wrong"> B. Venus</label>
+            <label><input type="radio" name="q1" value="correct"> C. Mars</label>
+            <label><input type="radio" name="q1" value="wrong"> D. Mercury</label>
+            <p class="explain">Iron oxide (rust) on its surface makes Mars look red.</p>
+          </fieldset>
+
+          <!-- Question 2 -->
+          <fieldset>
+            <legend>2. What is the chemical symbol for gold?</legend>
+            <label><input type="radio" name="q2" value="wrong"> A. Ag</label>
+            <label><input type="radio" name="q2" value="correct"> B. Au</label>
+            <label><input type="radio" name="q2" value="wrong"> C. Gd</label>
+            <label><input type="radio" name="q2" value="wrong"> D. Go</label>
+            <p class="explain">Au comes from the Latin word for gold, aurum. Ag is silver.</p>
+          </fieldset>
+
+          <!-- Question 3 -->
+          <fieldset>
+            <legend>3. Which gas do plants take in for photosynthesis?</legend>
+            <label><input type="radio" name="q3" value="wrong"> A. Oxygen</label>
+            <label><input type="radio" name="q3" value="wrong"> B. Nitrogen</label>
+            <label><input type="radio" name="q3" value="correct"> C. Carbon dioxide</label>
+            <label><input type="radio" name="q3" value="wrong"> D. Hydrogen</label>
+            <p class="explain">Plants use carbon dioxide, water and sunlight to make glucose.</p>
+          </fieldset>
+
+          <!-- Question 4 -->
+          <fieldset>
+            <legend>4. Which part of the cell is called its powerhouse?</legend>
+            <label><input type="radio" name="q4" value="wrong"> A. Nucleus</label>
+            <label><input type="radio" name="q4" value="correct"> B. Mitochondria</label>
+            <label><input type="radio" name="q4" value="wrong"> C. Ribosome</label>
+            <label><input type="radio" name="q4" value="wrong"> D. Cell wall</label>
+            <p class="explain">Mitochondria release energy from food through respiration.</p>
+          </fieldset>
+
+          <!-- Question 5 -->
+          <fieldset>
+            <legend>5. What is the SI unit of force?</legend>
+            <label><input type="radio" name="q5" value="wrong"> A. Joule</label>
+            <label><input type="radio" name="q5" value="wrong"> B. Watt</label>
+            <label><input type="radio" name="q5" value="wrong"> C. Pascal</label>
+            <label><input type="radio" name="q5" value="correct"> D. Newton</label>
+            <p class="explain">Force is measured in newtons (N); joule is the unit of energy.</p>
+          </fieldset>
+
+          <!-- Question 6 -->
+          <fieldset>
+            <legend>6. What is the approximate speed of light in a vacuum?</legend>
+            <label><input type="radio" name="q6" value="correct"> A. 3 × 10⁸ m/s</label>
+            <label><input type="radio" name="q6" value="wrong"> B. 3 × 10⁶ m/s</label>
+            <label><input type="radio" name="q6" value="wrong"> C. 3 × 10⁵ m/s</label>
+            <label><input type="radio" name="q6" value="wrong"> D. 3 × 10¹⁰ m/s</label>
+            <p class="explain">Light travels about 300,000 km every second.</p>
+          </fieldset>
+
+          <!-- Question 7 -->
+          <fieldset>
+            <legend>7. At sea level, water boils at:</legend>
+            <label><input type="radio" name="q7" value="wrong"> A. 90 °C</label>
+            <label><input type="radio" name="q7" value="correct"> B. 100 °C</label>
+            <label><input type="radio" name="q7" value="wrong"> C. 110 °C</label>
+            <label><input type="radio" name="q7" value="wrong"> D. 120 °C</label>
+            <p class="explain">At normal atmospheric pressure, water boils at 100 °C.</p>
+          </fieldset>
+
+          <!-- Question 8 -->
+          <fieldset>
+            <legend>8. Which is the hardest natural substance?</legend>
+            <label><input type="radio" name="q8" value="wrong"> A. Iron</label>
+            <label><input type="radio" name="q8" value="wrong"> B. Quartz</label>
+            <label><input type="radio" name="q8" value="wrong"> C. Graphite</label>
+            <label><input type="radio" name="q8" value="correct"> D. Diamond</label>
+            <p class="explain">Diamond is pure carbon in a very strong crystal structure.</p>
+          </fieldset>
+
+          <!-- Question 9 -->
+          <fieldset>
+            <legend>9. How many bones are there in an adult human body?</legend>
+            <label><input type="radio" name="q9" value="wrong"> A. 201</label>
+            <label><input type="radio" name="q9" value="correct"> B. 206</label>
+            <label><input type="radio" name="q9" value="wrong"> C. 212</label>
+            <label><input type="radio" name="q9" value="wrong"> D. 300</label>
+            <p class="explain">Babies have about 300 bones; many fuse together, leaving 206.</p>
+          </fieldset>
+
+          <!-- Question 10 -->
+          <fieldset>
+            <legend>10. What is the pH of pure water at 25 °C?</legend>
+            <label><input type="radio" name="q10" value="wrong"> A. 0</label>
+            <label><input type="radio" name="q10" value="wrong"> B. 1</label>
+            <label><input type="radio" name="q10" value="correct"> C. 7</label>
+            <label><input type="radio" name="q10" value="wrong"> D. 14</label>
+            <p class="explain">pH 7 is neutral – neither acidic nor basic.</p>
+          </fieldset>
+
+          <div class="quiz-buttons">
+            <input type="submit" class="btn btn-blue" value="Submit answers">
+            <input type="reset" class="btn btn-white" value="Clear all">
+          </div>
+        </form>
+
+        <p><a href="quiz-science.html">Try again</a> &nbsp;|&nbsp; <a href="categories.html">Choose another subject</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <h3>QuizNest</h3>
+        <p>A quiz website made for the Essentials of Information Technology AAT-2,<br>B.M.S. College of Engineering, Bengaluru.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Learn more</h3>
+        <ul>
+          <li><a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML tutorial</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS guide</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/quiz.js"></script>
+
+</body>
+</html>

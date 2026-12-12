@@ -1,0 +1,415 @@
+/* =====================================================
+   QuizNest - stylesheet (external CSS, used by every page)
+   Look: an exam OMR answer sheet - pink ruled lines,
+   black timing marks and blue "ink".
+   Sections:
+     1. Fonts
+     2. Whole page
+     3. Header and navigation bar
+     4. Buttons
+     5. Home page
+     6. Subject cards
+     7. Tables and lists
+     8. Quiz page
+     9. Footer
+    10. Mobile phones (media query)
+   ===================================================== */
+
+/* ---------- 1. Fonts (stored in the fonts folder) ---------- */
+@font-face {
+  font-family: "Bricolage";
+  src: url("../fonts/bricolage-grotesque-latin-800-normal.woff2");
+  font-weight: bold;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("../fonts/lexend-latin-400-normal.woff2");
+  font-weight: normal;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("../fonts/lexend-latin-700-normal.woff2");
+  font-weight: bold;
+}
+
+/* ---------- 2. Whole page ---------- */
+body {
+  margin: 0;
+  font-family: "Lexend", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #23262d;            /* dark grey text */
+  background-color: #f5f7fb; /* very light blue-grey page */
+}
+
+h1, h2, h3 {
+  font-family: "Bricolage", Arial, sans-serif;
+  line-height: 1.2;
+  margin-top: 0;
+}
+h1 { font-size: 46px; }
+h2 { font-size: 32px; }
+h3 { font-size: 21px; }
+
+a { color: #1d3a8f; }
+
+/* keeps the content in the middle with a maximum width */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 50px 0;
+}
+
+.muted {
+  color: #5b6170;
+}
+
+.gap-top {
+  margin-top: 40px;
+}
+
+/* ---------- 3. Header and navigation bar ---------- */
+header {
+  background-color: white;
+  border-bottom: 1px solid #e3e6ee;
+}
+
+.header-inner {
+  display: flex;                    /* logo on the left, menu on the right */
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Bricolage", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #23262d;
+  text-decoration: none;
+}
+
+.logo img {
+  width: 36px;
+  height: 36px;
+}
+
+nav ul {
+  list-style: none;      /* remove the bullet points */
+  display: flex;         /* put the links in one row */
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  display: block;
+  padding: 8px 12px;
+  color: #23262d;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  background-color: #f5f7fb;
+}
+
+/* the link of the page you are on */
+nav a.active {
+  color: #1d3a8f;
+  border-bottom: 3px solid #d6336c;
+  border-radius: 0;
+}
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px solid #1d3a8f;
+  border-radius: 30px;
+  font-family: "Lexend", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-blue {
+  background-color: #1d3a8f;
+  color: white;
+}
+
+.btn-blue:hover {
+  background-color: #142a6b;
+}
+
+.btn-white {
+  background-color: white;
+  color: #1d3a8f;
+}
+
+.btn-white:hover {
+  background-color: #e8edfa;
+}
+
+/* ---------- 5. Home page ---------- */
+.hero {
+  padding: 60px 0;
+  border-bottom: 2px solid #f2c4cf;
+  /* thin pink lines every 40px, like ruled answer-sheet paper */
+  background-image: repeating-linear-gradient(white 0px, white 39px, #f2c4cf 40px);
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-text {
+  width: 55%;
+}
+
+.hero-text p {
+  font-size: 19px;
+  color: #5b6170;
+}
+
+/* the sample question card on the right */
+.sample {
+  width: 45%;
+}
+
+.steps li {
+  margin-bottom: 14px;
+}
+
+/* ---------- 6. Subject cards ---------- */
+.cards {
+  display: flex;          /* cards side by side */
+  flex-wrap: wrap;        /* move to the next line if there is no space */
+  gap: 24px;
+}
+
+.card {
+  flex: 1;
+  min-width: 180px;
+  background-color: white;
+  border: 1px solid #e3e6ee;
+  border-top: 6px solid #1d3a8f;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.card img {
+  width: 56px;
+  height: 56px;
+}
+
+.card p {
+  color: #5b6170;
+}
+
+/* a different top colour for each subject */
+.web      { border-top-color: #1d3a8f; }
+.computer { border-top-color: #0f7c80; }
+.science  { border-top-color: #d6336c; }
+.places   { border-top-color: #b7791f; }
+
+/* ---------- 7. Tables and lists ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+th, td {
+  border: 1px solid #d6dae4;
+  padding: 12px 16px;
+  text-align: left;
+}
+
+th {
+  background-color: #e8edfa;
+  color: #1d3a8f;
+}
+
+.rules li {
+  margin-bottom: 8px;
+}
+
+/* ---------- 8. Quiz page ---------- */
+.page-title {
+  background-color: white;
+  border-bottom: 6px double #f2c4cf;
+  padding: 40px 0 24px;
+}
+
+/* the answer sheet */
+.sheet {
+  background-color: white;
+  border: 1px solid #e3e6ee;
+  border-left: 10px dotted #23262d;   /* black "timing marks" like an OMR sheet */
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(29, 58, 143, 0.12);
+}
+
+/* one question = one fieldset */
+fieldset {
+  border: none;
+  border-bottom: 2px dashed #f2c4cf;
+  margin: 0 0 20px;
+  padding: 0 0 20px;
+}
+
+legend {
+  font-family: "Bricolage", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* each answer option */
+label {
+  display: block;
+  margin: 8px 0;
+  padding: 10px 14px;
+  border: 2px solid #e3e6ee;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+label:hover {
+  border-color: #f2c4cf;
+  background-color: #fdf6f8;
+}
+
+/* make the round radio buttons bigger and blue */
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  vertical-align: middle;
+  accent-color: #1d3a8f;
+}
+
+/* photos in the Guess the Place quiz */
+.quiz-photo {
+  width: 100%;
+  max-width: 640px;
+  height: 320px;
+  object-fit: cover;     /* crop the photo instead of stretching it */
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+/* the short explanation is hidden until the quiz is submitted */
+.explain {
+  display: none;
+  margin: 8px 0 0;
+  color: #5b6170;
+  font-size: 15px;
+}
+
+/* --- colours added by quiz.js after Submit --- */
+.correct  { background-color: #edf8f1; }
+.wrong    { background-color: #fdf0f0; }
+.skipped  { background-color: #f4f5f8; }
+
+.correct, .wrong, .skipped {
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.correct legend { color: #1e8e4e; }
+.wrong legend   { color: #c62e2e; }
+
+.correct .explain,
+.wrong .explain,
+.skipped .explain {
+  display: block;
+}
+
+/* the right answer is shown in green */
+.right-answer {
+  border-color: #1e8e4e;
+  background-color: #d9f2e3;
+  font-weight: bold;
+}
+
+/* the score box at the top (hidden until Submit) */
+#result {
+  display: none;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  border: 4px double #1d3a8f;
+  border-radius: 12px;
+  background-color: #e8edfa;
+  font-family: "Bricolage", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #1d3a8f;
+}
+
+.quiz-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* ---------- 9. Footer ---------- */
+footer {
+  margin-top: 50px;
+  padding: 30px 0;
+  background-color: #23262d;
+  color: #d9dce4;
+}
+
+footer a {
+  color: #ffe873;   /* highlighter yellow */
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------- 10. Mobile phones (screens narrower than 750px) ---------- */
+@media (max-width: 750px) {
+  h1 { font-size: 34px; }
+
+  .hero-inner {
+    flex-direction: column;   /* stack the hero text and the sample card */
+  }
+
+  .hero-text,
+  .sample {
+    width: 100%;
+  }
+
+  .sheet {
+    padding: 18px;
+  }
+
+  .quiz-photo {
+    height: 200px;
+  }
+}

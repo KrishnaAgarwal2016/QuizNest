@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuizNest - a multiple-choice quiz website made with HTML and CSS.">
+  <title>Categories | QuizNest</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header: logo and navigation bar (same on every page) ===== -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="QuizNest logo">QuizNest</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html" class="active">Categories</a></li>
+          <li><a href="quiz-web.html">Web Basics</a></li>
+          <li><a href="quiz-computer.html">Computer</a></li>
+          <li><a href="quiz-science.html">Science</a></li>
+          <li><a href="quiz-places.html">Guess the Place</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <div class="container">
+        <h1>Quiz categories</h1>
+        <p class="muted">Pick a subject to begin. Each question has four options and one correct answer.</p>
+      </div>
+    </section>
+
+    <!-- ===== Subject cards ===== -->
+    <section class="section">
+      <div class="container cards">
+        <div class="card web">
+          <img src="images/web.svg" alt="Web Basics icon">
+          <h3>Web Basics</h3>
+          <p>HTML tags, CSS properties and how web pages are built.</p>
+          <ul>
+            <li>HTML and CSS full forms</li>
+            <li>Headings, links, lists</li>
+            <li>Images and the alt attribute</li>
+            <li>Box model and flexbox</li>
+          </ul>
+          <p><b>10 questions, 10 marks</b></p>
+          <a href="quiz-web.html" class="btn btn-blue">Start quiz</a>
+        </div>
+
+        <div class="card computer">
+          <img src="images/computer.svg" alt="Computer Fundamentals icon">
+          <h3>Computer Fundamentals</h3>
+          <p>Hardware, memory, number systems and operating systems.</p>
+          <ul>
+            <li>CPU, RAM and ROM</li>
+            <li>Bits and bytes</li>
+            <li>Binary numbers</li>
+            <li>Input devices and operating systems</li>
+          </ul>
+          <p><b>10 questions, 10 marks</b></p>
+          <a href="quiz-computer.html" class="btn btn-blue">Start quiz</a>
+        </div>
+
+        <div class="card science">
+          <img src="images/science.svg" alt="Science icon">
+          <h3>Science</h3>
+          <p>Physics, chemistry and biology basics.</p>
+          <ul>
+            <li>Planets and light</li>
+            <li>Elements and gases</li>
+            <li>Cells and the human body</li>
+            <li>Units and measurements</li>
+          </ul>
+          <p><b>10 questions, 10 marks</b></p>
+          <a href="quiz-science.html" class="btn btn-blue">Start quiz</a>
+        </div>
+
+        <div class="card places">
+          <img src="images/places.svg" alt="Guess the Place icon">
+          <h3>Guess the Place</h3>
+          <p>A picture round: look at the photo and name the place.</p>
+          <ul>
+            <li>5 photos of famous places</li>
+            <li>3 from Karnataka</li>
+            <li>India and the world</li>
+            <li>Pick the city or country</li>
+          </ul>
+          <p><b>5 questions, 5 marks</b></p>
+          <a href="quiz-places.html" class="btn btn-blue">Start quiz</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Rules (unordered list) and marking scheme (table) ===== -->
+    <section class="section">
+      <div class="container">
+        <h2>Quiz rules</h2>
+        <ul class="rules">
+          <li>Each question has four options. Choose only one.</li>
+          <li>Each correct answer gives 1 mark. There is no negative marking.</li>
+          <li>Press <b>Clear all</b> to remove your choices before submitting.</li>
+          <li>Press <b>Submit answers</b> to see your score and the correct answers.</li>
+        </ul>
+
+        <h2 class="gap-top">What your score means</h2>
+        <table>
+          <tr>
+            <th>Score</th>
+            <th>Message shown</th>
+            <th>Example (10 questions)</th>
+          </tr>
+          <tr>
+            <td>All answers correct</td>
+            <td>Perfect score!</td>
+            <td>10 out of 10</td>
+          </tr>
+          <tr>
+            <td>Half or more correct</td>
+            <td>Good job!</td>
+            <td>5 to 9 out of 10</td>
+          </tr>
+          <tr>
+            <td>Less than half correct</td>
+            <td>Keep practising and try again.</td>
+            <td>0 to 4 out of 10</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <h3>QuizNest</h3>
+        <p>A quiz website made for the Essentials of Information Technology AAT-2,<br>B.M.S. College of Engineering, Bengaluru.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Learn more</h3>
+        <ul>
+          <li><a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML tutorial</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS guide</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

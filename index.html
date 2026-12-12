@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuizNest - a multiple-choice quiz website made with HTML and CSS.">
+  <title>Home | QuizNest</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header: logo and navigation bar (same on every page) ===== -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="QuizNest logo">QuizNest</a>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="quiz-web.html">Web Basics</a></li>
+          <li><a href="quiz-computer.html">Computer</a></li>
+          <li><a href="quiz-science.html">Science</a></li>
+          <li><a href="quiz-places.html">Guess the Place</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero: headline on the left, sample question on the right ===== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Fill in a bubble.<br>Find out what you know.</h1>
+          <p>QuizNest has 35 multiple-choice questions in four subjects, including a picture round. Press Submit to see your score and the right answers straight away.</p>
+          <a href="categories.html" class="btn btn-blue">Choose a quiz</a>
+          <a href="#how" class="btn btn-white">How it works</a>
+        </div>
+
+        <div class="sample">
+          <div class="sheet">
+            <p class="muted">Sample question from Web Basics</p>
+            <fieldset>
+              <legend>Which tag creates the largest heading?</legend>
+              <label><input type="radio" name="sample"> A. &lt;h6&gt;</label>
+              <label><input type="radio" name="sample" checked> B. &lt;h1&gt;</label>
+              <label><input type="radio" name="sample"> C. &lt;head&gt;</label>
+              <label><input type="radio" name="sample"> D. &lt;heading&gt;</label>
+            </fieldset>
+            <p class="muted">On the quiz pages, Submit checks your answers and shows your score.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== How it works: an ordered (numbered) list ===== -->
+    <section class="section" id="how">
+      <div class="container">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><b>Pick a subject</b> on the Categories page or from the menu.</li>
+          <li><b>Answer the questions</b> by choosing one option for each.</li>
+          <li><b>Press Submit answers</b> to see your score. Right answers turn green, wrong ones red, with a short explanation.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Subject cards ===== -->
+    <section class="section">
+      <div class="container">
+        <h2>Choose a subject</h2>
+        <div class="cards">
+        <div class="card web">
+          <img src="images/web.svg" alt="Web Basics icon">
+          <h3>Web Basics</h3>
+          <p>HTML tags, CSS properties and how web pages are built.</p>
+          <p><b>10 questions</b></p>
+          <a href="quiz-web.html" class="btn btn-white">Start quiz</a>
+        </div>
+
+        <div class="card computer">
+          <img src="images/computer.svg" alt="Computer Fundamentals icon">
+          <h3>Computer Fundamentals</h3>
+          <p>Hardware, memory, number systems and operating systems.</p>
+          <p><b>10 questions</b></p>
+          <a href="quiz-computer.html" class="btn btn-white">Start quiz</a>
+        </div>
+
+        <div class="card science">
+          <img src="images/science.svg" alt="Science icon">
+          <h3>Science</h3>
+          <p>Physics, chemistry and biology basics.</p>
+          <p><b>10 questions</b></p>
+          <a href="quiz-science.html" class="btn btn-white">Start quiz</a>
+        </div>
+
+        <div class="card places">
+          <img src="images/places.svg" alt="Guess the Place icon">
+          <h3>Guess the Place</h3>
+          <p>A picture round: look at the photo and name the place.</p>
+          <p><b>5 questions</b></p>
+          <a href="quiz-places.html" class="btn btn-white">Start quiz</a>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <h3>QuizNest</h3>
+        <p>A quiz website made for the Essentials of Information Technology AAT-2,<br>B.M.S. College of Engineering, Bengaluru.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Learn more</h3>
+        <ul>
+          <li><a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML tutorial</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS guide</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

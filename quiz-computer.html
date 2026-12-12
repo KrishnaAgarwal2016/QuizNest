@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuizNest - a multiple-choice quiz website made with HTML and CSS.">
+  <title>Computer Fundamentals | QuizNest</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header: logo and navigation bar (same on every page) ===== -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="QuizNest logo">QuizNest</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="quiz-web.html">Web Basics</a></li>
+          <li><a href="quiz-computer.html" class="active">Computer</a></li>
+          <li><a href="quiz-science.html">Science</a></li>
+          <li><a href="quiz-places.html">Guess the Place</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <div class="container">
+        <h1>Computer Fundamentals Quiz</h1>
+        <p class="muted">10 questions, 1 mark each. Choose one answer for every question, then press Submit answers.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- the score appears here after Submit (filled in by js/quiz.js) -->
+        <div id="result"></div>
+
+        <!-- ===== The quiz: one form, one fieldset per question ===== -->
+        <form class="sheet" onsubmit="return checkAnswers()">
+
+          <!-- Question 1 -->
+          <fieldset>
+            <legend>1. Which part is known as the brain of the computer?</legend>
+            <label><input type="radio" name="q1" value="wrong"> A. RAM</label>
+            <label><input type="radio" name="q1" value="wrong"> B. Hard disk</label>
+            <label><input type="radio" name="q1" value="correct"> C. CPU</label>
+            <label><input type="radio" name="q1" value="wrong"> D. Monitor</label>
+            <p class="explain">The CPU (Central Processing Unit) carries out all instructions.</p>
+          </fieldset>
+
+          <!-- Question 2 -->
+          <fieldset>
+            <legend>2. Which type of memory loses its data when the power is switched off?</legend>
+            <label><input type="radio" name="q2" value="wrong"> A. ROM</label>
+            <label><input type="radio" name="q2" value="correct"> B. RAM</label>
+            <label><input type="radio" name="q2" value="wrong"> C. Hard disk</label>
+            <label><input type="radio" name="q2" value="wrong"> D. Pen drive</label>
+            <p class="explain">RAM is volatile memory – it is cleared when power is lost.</p>
+          </fieldset>
+
+          <!-- Question 3 -->
+          <fieldset>
+            <legend>3. How many bits make one byte?</legend>
+            <label><input type="radio" name="q3" value="wrong"> A. 4</label>
+            <label><input type="radio" name="q3" value="wrong"> B. 16</label>
+            <label><input type="radio" name="q3" value="correct"> C. 8</label>
+            <label><input type="radio" name="q3" value="wrong"> D. 1024</label>
+            <p class="explain">1 byte = 8 bits.</p>
+          </fieldset>
+
+          <!-- Question 4 -->
+          <fieldset>
+            <legend>4. Which of these is an input device?</legend>
+            <label><input type="radio" name="q4" value="correct"> A. Keyboard</label>
+            <label><input type="radio" name="q4" value="wrong"> B. Monitor</label>
+            <label><input type="radio" name="q4" value="wrong"> C. Printer</label>
+            <label><input type="radio" name="q4" value="wrong"> D. Speaker</label>
+            <p class="explain">A keyboard sends data into the computer; the others show or output data.</p>
+          </fieldset>
+
+          <!-- Question 5 -->
+          <fieldset>
+            <legend>5. Which of these is an operating system?</legend>
+            <label><input type="radio" name="q5" value="wrong"> A. Python</label>
+            <label><input type="radio" name="q5" value="correct"> B. Linux</label>
+            <label><input type="radio" name="q5" value="wrong"> C. Google Chrome</label>
+            <label><input type="radio" name="q5" value="wrong"> D. MS Word</label>
+            <p class="explain">Linux is an operating system; Python is a language and the others are applications.</p>
+          </fieldset>
+
+          <!-- Question 6 -->
+          <fieldset>
+            <legend>6. What is the binary form of the decimal number 5?</legend>
+            <label><input type="radio" name="q6" value="wrong"> A. 110</label>
+            <label><input type="radio" name="q6" value="wrong"> B. 100</label>
+            <label><input type="radio" name="q6" value="wrong"> C. 111</label>
+            <label><input type="radio" name="q6" value="correct"> D. 101</label>
+            <p class="explain">5 = 4 + 1 = (1×4) + (0×2) + (1×1) = 101.</p>
+          </fieldset>
+
+          <!-- Question 7 -->
+          <fieldset>
+            <legend>7. In computer memory, 1 kilobyte (KB) is traditionally taken as:</legend>
+            <label><input type="radio" name="q7" value="wrong"> A. 1000 bits</label>
+            <label><input type="radio" name="q7" value="correct"> B. 1024 bytes</label>
+            <label><input type="radio" name="q7" value="wrong"> C. 100 bytes</label>
+            <label><input type="radio" name="q7" value="wrong"> D. 512 bytes</label>
+            <p class="explain">Memory sizes use powers of 2, so 1 KB = 2¹⁰ = 1024 bytes.</p>
+          </fieldset>
+
+          <!-- Question 8 -->
+          <fieldset>
+            <legend>8. What is the full form of ROM?</legend>
+            <label><input type="radio" name="q8" value="correct"> A. Read Only Memory</label>
+            <label><input type="radio" name="q8" value="wrong"> B. Random Only Memory</label>
+            <label><input type="radio" name="q8" value="wrong"> C. Read Output Memory</label>
+            <label><input type="radio" name="q8" value="wrong"> D. Run Once Memory</label>
+            <p class="explain">ROM stores permanent instructions such as the start-up (boot) program.</p>
+          </fieldset>
+
+          <!-- Question 9 -->
+          <fieldset>
+            <legend>9. Which device stores data permanently, even when the computer is off?</legend>
+            <label><input type="radio" name="q9" value="wrong"> A. RAM</label>
+            <label><input type="radio" name="q9" value="wrong"> B. CPU cache</label>
+            <label><input type="radio" name="q9" value="correct"> C. Solid state drive (SSD)</label>
+            <label><input type="radio" name="q9" value="wrong"> D. Registers</label>
+            <p class="explain">SSDs and hard disks are secondary storage and keep data without power.</p>
+          </fieldset>
+
+          <!-- Question 10 -->
+          <fieldset>
+            <legend>10. Who is known as the father of the computer?</legend>
+            <label><input type="radio" name="q10" value="wrong"> A. Alan Turing</label>
+            <label><input type="radio" name="q10" value="correct"> B. Charles Babbage</label>
+            <label><input type="radio" name="q10" value="wrong"> C. Bill Gates</label>
+            <label><input type="radio" name="q10" value="wrong"> D. Tim Berners-Lee</label>
+            <p class="explain">Charles Babbage designed the Analytical Engine in the 1830s.</p>
+          </fieldset>
+
+          <div class="quiz-buttons">
+            <input type="submit" class="btn btn-blue" value="Submit answers">
+            <input type="reset" class="btn btn-white" value="Clear all">
+          </div>
+        </form>
+
+        <p><a href="quiz-computer.html">Try again</a> &nbsp;|&nbsp; <a href="categories.html">Choose another subject</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <h3>QuizNest</h3>
+        <p>A quiz website made for the Essentials of Information Technology AAT-2,<br>B.M.S. College of Engineering, Bengaluru.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Learn more</h3>
+        <ul>
+          <li><a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML tutorial</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS guide</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/quiz.js"></script>
+
+</body>
+</html>

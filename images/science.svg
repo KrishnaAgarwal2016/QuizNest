@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><!-- Science: a conical flask -->
+<path d="M25 6 h14 M27 6 v18 L12 52 a4 4 0 0 0 3.5 6 h33 a4 4 0 0 0 3.5 -6 L37 24 V6" fill="#fbe7ee" stroke="#d6336c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M18 42 h28 l5.5 10 a2 2 0 0 1 -1.8 3 H14.3 a2 2 0 0 1 -1.8 -3 z" fill="#d6336c"/>
+<circle cx="28" cy="48" r="2.5" fill="#fff"/><circle cx="37" cy="46" r="1.8" fill="#fff"/>
+</svg>

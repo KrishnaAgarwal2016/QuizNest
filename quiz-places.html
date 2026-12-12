@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuizNest - a multiple-choice quiz website made with HTML and CSS.">
+  <title>Guess the Place | QuizNest</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header: logo and navigation bar (same on every page) ===== -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="QuizNest logo">QuizNest</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="quiz-web.html">Web Basics</a></li>
+          <li><a href="quiz-computer.html">Computer</a></li>
+          <li><a href="quiz-science.html">Science</a></li>
+          <li><a href="quiz-places.html" class="active">Guess the Place</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <div class="container">
+        <h1>Guess the Place</h1>
+        <p class="muted">Look at each photo and choose where the place is. 5 questions, 1 mark each.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- the score appears here after Submit (filled in by js/quiz.js) -->
+        <div id="result"></div>
+
+        <!-- ===== The quiz: one form, one fieldset per question ===== -->
+        <form class="sheet" onsubmit="return checkAnswers()">
+
+          <!-- Question 1 -->
+          <fieldset>
+            <legend>1. Which city is this palace in?</legend>
+            <img class="quiz-photo" src="images/places/mysore-palace.jpg" alt="Photo for question 1">
+            <label><input type="radio" name="q1" value="wrong"> A. Udaipur</label>
+            <label><input type="radio" name="q1" value="wrong"> B. Jaipur</label>
+            <label><input type="radio" name="q1" value="correct"> C. Mysuru</label>
+            <label><input type="radio" name="q1" value="wrong"> D. Kolkata</label>
+            <p class="explain">This is Mysore Palace in Mysuru, Karnataka, famous for its Dasara lights.</p>
+          </fieldset>
+
+          <!-- Question 2 -->
+          <fieldset>
+            <legend>2. Where is this arch by the sea?</legend>
+            <img class="quiz-photo" src="images/places/gateway-of-india.jpg" alt="Photo for question 2">
+            <label><input type="radio" name="q2" value="correct"> A. Mumbai</label>
+            <label><input type="radio" name="q2" value="wrong"> B. Chennai</label>
+            <label><input type="radio" name="q2" value="wrong"> C. Kolkata</label>
+            <label><input type="radio" name="q2" value="wrong"> D. Kochi</label>
+            <p class="explain">This is the Gateway of India on the waterfront in Mumbai.</p>
+          </fieldset>
+
+          <!-- Question 3 -->
+          <fieldset>
+            <legend>3. Where are these stone ruins?</legend>
+            <img class="quiz-photo" src="images/places/hampi.jpg" alt="Photo for question 3">
+            <label><input type="radio" name="q3" value="wrong"> A. Khajuraho, Madhya Pradesh</label>
+            <label><input type="radio" name="q3" value="wrong"> B. Konark, Odisha</label>
+            <label><input type="radio" name="q3" value="wrong"> C. Madurai, Tamil Nadu</label>
+            <label><input type="radio" name="q3" value="correct"> D. Hampi, Karnataka</label>
+            <p class="explain">This is the Stone Chariot at Hampi, capital of the Vijayanagara Empire and a UNESCO World Heritage Site.</p>
+          </fieldset>
+
+          <!-- Question 4 -->
+          <fieldset>
+            <legend>4. Which city is this building in?</legend>
+            <img class="quiz-photo" src="images/places/sydney-opera-house.jpg" alt="Photo for question 4">
+            <label><input type="radio" name="q4" value="wrong"> A. Singapore</label>
+            <label><input type="radio" name="q4" value="wrong"> B. Dubai</label>
+            <label><input type="radio" name="q4" value="wrong"> C. Auckland</label>
+            <label><input type="radio" name="q4" value="correct"> D. Sydney</label>
+            <p class="explain">This is the Sydney Opera House in Australia, known for its sail-shaped roofs.</p>
+          </fieldset>
+
+          <!-- Question 5 -->
+          <fieldset>
+            <legend>5. In which country are these mountain-top ruins?</legend>
+            <img class="quiz-photo" src="images/places/machu-picchu.jpg" alt="Photo for question 5">
+            <label><input type="radio" name="q5" value="wrong"> A. Mexico</label>
+            <label><input type="radio" name="q5" value="correct"> B. Peru</label>
+            <label><input type="radio" name="q5" value="wrong"> C. Chile</label>
+            <label><input type="radio" name="q5" value="wrong"> D. Egypt</label>
+            <p class="explain">This is Machu Picchu, a 15th-century Inca city in the Andes mountains of Peru.</p>
+          </fieldset>
+
+          <div class="quiz-buttons">
+            <input type="submit" class="btn btn-blue" value="Submit answers">
+            <input type="reset" class="btn btn-white" value="Clear all">
+          </div>
+        </form>
+
+        <p><a href="quiz-places.html">Try again</a> &nbsp;|&nbsp; <a href="categories.html">Choose another subject</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <h3>QuizNest</h3>
+        <p>A quiz website made for the Essentials of Information Technology AAT-2,<br>B.M.S. College of Engineering, Bengaluru.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Learn more</h3>
+        <ul>
+          <li><a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML tutorial</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS guide</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/quiz.js"></script>
+
+</body>
+</html>

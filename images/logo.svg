@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><!-- QuizNest logo: a filled answer bubble inside a nest-like ring -->
+<circle cx="24" cy="24" r="21" fill="none" stroke="#d6336c" stroke-width="4"/>
+<circle cx="24" cy="24" r="13" fill="#1d3a8f"/>
+<text x="24" y="29.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#fff">Q</text>
+</svg>
